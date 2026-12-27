@@ -134,7 +134,7 @@ class Schoology:
         :param school: School object containing necessary fields.
         :return: School object obtained from API.
         """
-        return School(self._post('schools', school.json()))
+        return School(self._post('schools', school))
 
     def edit_school(self, school_id, school):
         """
@@ -145,7 +145,7 @@ class Schoology:
         :return: School object obtained from API.
         """
         # TODO: Does this endpoint return anything?
-        self._put('schools/%s' % school_id, school.json())
+        self._put('schools/%s' % school_id, school)
 
     def get_buildings(self, school_id):
         """
@@ -166,7 +166,7 @@ class Schoology:
         :param building: Building object containing necessary fields.
         :return: Building object obtained from API.
         """
-        return Building(self._post('schools/%s/buildings' % school_id, building.json()))
+        return Building(self._post('schools/%s/buildings' % school_id, building))
 
     def get_self_user_info(self):
         """
@@ -219,7 +219,7 @@ class Schoology:
         :param users: A list of User objects.
         :return: User objects obtained from API.
         """
-        return [User(raw) for raw in self._post('users', {'users': {'user': [user.json() for user in users]}})]
+        return [User(raw) for raw in self._post('users', {'users': {'user': list(users)}})]
 
     def update_user(self, user, user_id):
         """
@@ -238,7 +238,7 @@ class Schoology:
         :param users: A list of users.
         :return: User objects obtained from API.
         """
-        return [User(raw) for raw in self._put('users', {'users': {'user': [user.json() for user in users]}})]
+        return [User(raw) for raw in self._put('users', {'users': {'user': list(users)}})]
 
     def delete_user(self, user_id, params = {}):
         """
@@ -333,10 +333,10 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def create_section_enrollment(self, enrollment, section_id):
-        return Enrollment(self._post('sections/%s/enrollments' % section_id, enrollment.json()))
+        return Enrollment(self._post('sections/%s/enrollments' % section_id, enrollment))
 
     def create_group_enrollment(self, enrollment, group_id):
-        return Enrollment(self._post('groups/%s/enrollments' % group_id, enrollment.json()))
+        return Enrollment(self._post('groups/%s/enrollments' % group_id, enrollment))
 
 
     def get_enrollments(self, section_id=None, group_id=None):
@@ -384,10 +384,10 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def create_section_enrollments(self, enrollments, section_id):
-        return [Enrollment(raw) for raw in self._post('sections/%s/enrollments' % section_id, {'enrollments': {'enrollment': [enrollment.json() for enrollment in enrollments]}})]
+        return [Enrollment(raw) for raw in self._post('sections/%s/enrollments' % section_id, {'enrollments': {'enrollment': list(enrollments)}})]
 
     def create_group_enrollments(self, enrollments, group_id):
-        return [Enrollment(raw) for raw in self._post('groups/%s/enrollments' % group_id, {'enrollments': {'enrollment': [enrollment.json() for enrollment in enrollments]}})]
+        return [Enrollment(raw) for raw in self._post('groups/%s/enrollments' % group_id, {'enrollments': {'enrollment': list(enrollments)}})]
 
     def update_enrollment(self, enrollment, group_id=None, section_id=None):
         """
@@ -413,10 +413,10 @@ class Schoology:
         return self.update_group_enrollments(group_id, [enrollment])
 
     def update_section_enrollments(self, enrollments, section_id):
-        return [Enrollment(raw) for raw in self._put('sections/%s/enrollments' % section_id, {'enrollments': {'enrollment': [enrollment.json() for enrollment in enrollments]}})]
+        return [Enrollment(raw) for raw in self._put('sections/%s/enrollments' % section_id, {'enrollments': {'enrollment': list(enrollments)}})]
 
     def update_group_enrollments(self, enrollments, group_id):
-        return [Enrollment(raw) for raw in self._put('groups/%s/enrollments' % group_id, {'enrollments': {'enrollment': [enrollment.json() for enrollment in enrollments]}})]
+        return [Enrollment(raw) for raw in self._put('groups/%s/enrollments' % group_id, {'enrollments': {'enrollment': list(enrollments)}})]
 
     def delete_enrollment(self, enrollment_id, section_id=None, group_id=None):
         """
@@ -504,19 +504,19 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def create_district_event(self, event, district_id):
-        return Event(self._post('districts/%s/events' % district_id, event.json()))
+        return Event(self._post('districts/%s/events' % district_id, event))
 
     def create_school_event(self, event, school_id):
-        return Event(self._post('schools/%s/events' % school_id, event.json()))
+        return Event(self._post('schools/%s/events' % school_id, event))
 
     def create_user_event(self, event, user_id):
-        return Event(self._post('users/%s/events' % user_id, event.json()))
+        return Event(self._post('users/%s/events' % user_id, event))
 
     def create_section_event(self, event, section_id):
-        return Event(self._post('sections/%s/events' % section_id, event.json()))
+        return Event(self._post('sections/%s/events' % section_id, event))
 
     def create_group_event(self, event, group_id):
-        return Event(self._post('groups/%s/events' % group_id, event.json()))
+        return Event(self._post('groups/%s/events' % group_id, event))
 
 
     def get_event(self, event_id, district_id=None, school_id=None, user_id=None, section_id=None, group_id=None):
@@ -576,19 +576,19 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def update_district_event(self, event, event_id, district_id):
-        self._put('districts/%s/events/%s' % (district_id, event.id), event.json())
+        self._put('districts/%s/events/%s' % (district_id, event.id), event)
 
     def update_school_event(self, event, event_id, school_id):
-        self._put('schools/%s/events/%s' % (school_id, event.id), event.json())
+        self._put('schools/%s/events/%s' % (school_id, event.id), event)
 
     def update_user_event(self, event, event_id, user_id):
-        self._put('users/%s/events/%s' % (user_id, event.id), event.json())
+        self._put('users/%s/events/%s' % (user_id, event.id), event)
 
     def update_section_event(self, event, event_id, section_id):
-        self._put('sections/%s/events/%s' % (section_id, event.id), event.json())
+        self._put('sections/%s/events/%s' % (section_id, event.id), event)
 
     def update_group_event(self, event, event_id, group_id):
-        self._put('groups/%s/events/%s' % (group_id, event.id), event.json())
+        self._put('groups/%s/events/%s' % (group_id, event.id), event)
 
 
     def delete_event(self, event_id, district_id=None, school_id=None, user_id=None, section_id=None, group_id=None):
@@ -649,19 +649,19 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def create_district_blog_post(self, post, district_id):
-        return BlogPost(self._post('districts/%s/posts' % district_id, post.json()))
+        return BlogPost(self._post('districts/%s/posts' % district_id, post))
 
     def create_school_blog_post(self, post, school_id):
-        return BlogPost(self._post('schools/%s/posts' % school_id, post.json()))
+        return BlogPost(self._post('schools/%s/posts' % school_id, post))
 
     def create_user_blog_post(self, post, user_id):
-        return BlogPost(self._post('users/%s/posts' % user_id, post.json()))
+        return BlogPost(self._post('users/%s/posts' % user_id, post))
 
     def create_section_blog_post(self, post, section_id):
-        return BlogPost(self._post('sections/%s/posts' % section_id, post.json()))
+        return BlogPost(self._post('sections/%s/posts' % section_id, post))
 
     def create_group_blog_post(self, post, group_id):
-        return BlogPost(self._post('groups/%s/posts' % group_id, post.json()))
+        return BlogPost(self._post('groups/%s/posts' % group_id, post))
 
 
     def get_blog_posts(self, district_id=None, school_id=None, user_id=None, section_id=None, group_id=None):
@@ -757,19 +757,19 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def update_district_blog_post(self, post, district_id):
-        self._put('districts/%s/posts/%s' % (district_id, post.id), post.json())
+        self._put('districts/%s/posts/%s' % (district_id, post.id), post)
 
     def update_school_blog_post(self, post, school_id):
-        self._put('schools/%s/posts/%s' % (school_id, post.id), post.json())
+        self._put('schools/%s/posts/%s' % (school_id, post.id), post)
 
     def update_user_blog_post(self, post, user_id):
-        self._put('users/%s/posts/%s' % (user_id, post.id), post.json())
+        self._put('users/%s/posts/%s' % (user_id, post.id), post)
 
     def update_section_blog_post(self, post, section_id):
-        self._put('sections/%s/posts/%s' % (section_id, post.id), post.json())
+        self._put('sections/%s/posts/%s' % (section_id, post.id), post)
 
     def update_group_blog_post(self, post, group_id):
-        self._put('groups/%s/posts/%s' % (group_id, post.id), post.json())
+        self._put('groups/%s/posts/%s' % (group_id, post.id), post)
 
 
     def delete_blog_post(self, post_id, district_id=None, school_id=None, user_id=None, section_id=None, group_id=None):
@@ -829,19 +829,19 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def create_district_blog_post_comment(self, comment, post_id, district_id):
-        return BlogPostComment(self._post('districts/%s/posts/%s/comments' % (district_id, post_id), comment.json()))
+        return BlogPostComment(self._post('districts/%s/posts/%s/comments' % (district_id, post_id), comment))
 
     def create_school_blog_post_comment(self, comment, post_id, school_id):
-        return BlogPostComment(self._post('schools/%s/posts/%s/comments' % (school_id, post_id), comment.json()))
+        return BlogPostComment(self._post('schools/%s/posts/%s/comments' % (school_id, post_id), comment))
 
     def create_user_blog_post_comment(self, comment, post_id, user_id):
-        return BlogPostComment(self._post('users/%s/posts/%s/comments' % (user_id, post_id), comment.json()))
+        return BlogPostComment(self._post('users/%s/posts/%s/comments' % (user_id, post_id), comment))
 
     def create_section_blog_post_comment(self, comment, post_id, section_id):
-        return BlogPostComment(self._post('sections/%s/posts/%s/comments' % (section_id, post_id), comment.json()))
+        return BlogPostComment(self._post('sections/%s/posts/%s/comments' % (section_id, post_id), comment))
 
     def create_group_blog_post_comment(self, comment, post_id, group_id):
-        return BlogPostComment(self._post('groups/%s/posts/%s/comments' % (group_id, post_id), comment.json()))
+        return BlogPostComment(self._post('groups/%s/posts/%s/comments' % (group_id, post_id), comment))
 
 
     def get_blog_post_comments(self, post_id, district_id=None, school_id=None, user_id=None, section_id=None, group_id=None):
@@ -1006,16 +1006,16 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def create_district_discussion(self, discussion, district_id):
-        return Discussion(self._post('districts/%s/discussions/%s' % (district_id, discussion.id), discussion.json()))
+        return Discussion(self._post('districts/%s/discussions/%s' % (district_id, discussion.id), discussion))
 
     def create_school_discussion(self, discussion, school_id):
-        return Discussion(self._post('schools/%s/discussions/%s' % (school_id, discussion.id), discussion.json()))
+        return Discussion(self._post('schools/%s/discussions/%s' % (school_id, discussion.id), discussion))
 
     def create_section_discussion(self, discussion, section_id):
-        return Discussion(self._post('sections/%s/discussions/%s' % (section_id, discussion.id), discussion.json()))
+        return Discussion(self._post('sections/%s/discussions/%s' % (section_id, discussion.id), discussion))
 
     def create_group_discussion(self, discussion, group_id):
-        return Discussion(self._post('groups/%s/discussions/%s' % (group_id, discussion.id), discussion.json()))
+        return Discussion(self._post('groups/%s/discussions/%s' % (group_id, discussion.id), discussion))
 
 
     def get_discussion(self, discussion_id, district_id=None, school_id=None, section_id=None, group_id=None):
@@ -1232,13 +1232,13 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def create_user_update(self, update, user_id):
-        return Update(self._post('users/%s/updates' % user_id, update.json()))
+        return Update(self._post('users/%s/updates' % user_id, update))
 
     def create_section_update(self, update, section_id):
-        return Update(self._post('sections/%s/updates' % section_id, update.json()))
+        return Update(self._post('sections/%s/updates' % section_id, update))
 
     def create_group_update(self, update, group_id):
-        return Update(self._post('groups/%s/updates' % group_id, update.json()))
+        return Update(self._post('groups/%s/updates' % group_id, update))
 
 
     def get_updates(self, user_id=None, section_id=None, group_id=None):
@@ -1346,13 +1346,13 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def update_user_update(self, update, user_id):
-        return Update(self._put('users/%s/updates' % user_id, update.json()))
+        return Update(self._put('users/%s/updates' % user_id, update))
 
     def update_section_update(self, update, section_id):
-        return Update(self._put('sections/%s/updates' % section_id, update.json()))
+        return Update(self._put('sections/%s/updates' % section_id, update))
 
     def update_group_update(self, update, group_id):
-        return Update(self._put('groups/%s/updates' % group_id, update.json()))
+        return Update(self._put('groups/%s/updates' % group_id, update))
 
 
     def create_update_comment(self, comment, update_id, user_id=None, section_id=None, group_id=None):
@@ -1373,13 +1373,13 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def create_user_update_comment(self, comment, update_id, user_id):
-        return Update(self._post('users/%s/updates/%s/comments' % (user_id, update_id), comment.json()))
+        return Update(self._post('users/%s/updates/%s/comments' % (user_id, update_id), comment))
 
     def create_section_update_comment(self, comment, update_id, section_id):
-        return Update(self._post('sections/%s/updates/%s/comments' % (section_id, update_id), comment.json()))
+        return Update(self._post('sections/%s/updates/%s/comments' % (section_id, update_id), comment))
 
     def create_group_update_comment(self, comment, update_id, group_id):
-        return Update(self._post('groups/%s/updates/%s/comments' % (group_id, update_id), comment.json()))
+        return Update(self._post('groups/%s/updates/%s/comments' % (group_id, update_id), comment))
 
 
     def get_update_comments(self, update_id, user_id=None, section_id=None, group_id=None):
@@ -1479,10 +1479,10 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def create_section_media_album(self, album, section_id):
-        return MediaAlbum(self._post('sections/%s/albums' % section_id, album.json()))
+        return MediaAlbum(self._post('sections/%s/albums' % section_id, album))
 
     def create_group_media_album(self, album, group_id):
-        return MediaAlbum(self._post('groups/%s/albums' % group_id, album.json()))
+        return MediaAlbum(self._post('groups/%s/albums' % group_id, album))
 
 
     def get_media_albums(self, section_id=None, group_id=None):
@@ -1615,10 +1615,10 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def update_section_media_album_content(self, content, content_id, album_id, section_id):
-        self._put('sections/%s/albums/%s/content/%s' % (section_id, album_id, content_id), content.json())
+        self._put('sections/%s/albums/%s/content/%s' % (section_id, album_id, content_id), content)
 
     def update_group_media_album_content(self, content, content_id, album_id, group_id):
-        self._put('groups/%s/albums/%s/content/%s' % (group_id, album_id, content_id), content.json())
+        self._put('groups/%s/albums/%s/content/%s' % (group_id, album_id, content_id), content)
 
 
     def create_media_album_content(self, content, content_id, album_id, section_id=None, group_id=None):
@@ -1642,10 +1642,10 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def create_section_media_album_content(self, content, content_id, album_id, section_id):
-        return Media(self._post('sections/%s/albums/%s/content' % (section_id, album_id), content.json()))
+        return Media(self._post('sections/%s/albums/%s/content' % (section_id, album_id), content))
 
     def create_group_media_album_content(self, content, content_id, album_id, group_id):
-        return Media(self._post('groups/%s/albums/%s/content' % (group_id, album_id), content.json()))
+        return Media(self._post('groups/%s/albums/%s/content' % (group_id, album_id), content))
 
 
     def delete_media_album_content(self, content_id, album_id, section_id=None, group_id=None):
@@ -1690,7 +1690,7 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def create_school_media_album(self, document, school_id):
-        return Document(self._post('schools/%s/documents' % school_id, document.json()))
+        return Document(self._post('schools/%s/documents' % school_id, document))
 
 
 
@@ -1751,10 +1751,10 @@ class Schoology:
             raise TypeError('Realm id property required.')
 
     def update_school_document(self, document, document_id, school_id):
-        self._put('schools/%s/documents/%s' % (school_id, document_id), document.json())
+        self._put('schools/%s/documents/%s' % (school_id, document_id), document)
 
     def update_section_document(self, document, document_id, section_id):
-        self._put('sections/%s/documents/%s' % (section_id, document_id), document.json())
+        self._put('sections/%s/documents/%s' % (section_id, document_id), document)
 
 
     def delete_document(self, document_id, section_id=None, group_id=None):
@@ -1816,7 +1816,7 @@ class Schoology:
         :param categories: List of GradingCategory objects to create.
         :param section_id: ID of section in which to create categories.
         """
-        return [GradingCategory(raw) for raw in self._put('sections/%s/grading_categories' % section_id, {'grading_categories': {'grading_category': [category.json() for category in categories]}})['grading_category']]
+        return [GradingCategory(raw) for raw in self._put('sections/%s/grading_categories' % section_id, {'grading_categories': {'grading_category': list(categories)}})['grading_category']]
 
     def get_grading_categories(self, section_id):
         """
@@ -1861,7 +1861,7 @@ class Schoology:
         :param groups: List of GradingGroup objects to create.
         :param section_id: ID of section in which to create groups.
         """
-        return [GradingGroup(raw) for raw in self._put('sections/%s/grading_groups' % section_id, {'grading_groups': {'grading_group': [group.json() for group in groups]}})['grading_group']]
+        return [GradingGroup(raw) for raw in self._put('sections/%s/grading_groups' % section_id, {'grading_groups': {'grading_group': list(groups)}})['grading_group']]
 
     def get_grading_groups(self, section_id):
         """
@@ -1900,7 +1900,7 @@ class Schoology:
         self._delete('sections/%s/grading_groups/%s' % (section_id, group_id))
 
     def create_assignment(self, assignment, section_id):
-        return Assignment(self._post('/sections/%s/assignments' % section_id, assignment.json()))
+        return Assignment(self._post('/sections/%s/assignments' % section_id, assignment))
 
     def get_assignments(self, section_id, with_attachments: bool = True):
         return [Assignment(raw) for raw in self._get('sections/%s/assignments' % section_id, {'with_attachments': int(with_attachments)})['assignment']]
@@ -2050,9 +2050,13 @@ class Schoology:
 
         :param message: Message object to create.
         """
-        if isinstance(message.recipient_ids, list):
-            message.recipient_ids = ','.join(message.recipient_ids)
-        return Message(self._post('messages', message.json()))
+        payload = dict(message)
+        recipient_ids = payload.get('recipient_ids')
+        if isinstance(recipient_ids, (list, tuple)):
+            payload['recipient_ids'] = ','.join(str(uid) for uid in recipient_ids)
+        elif isinstance(recipient_ids, int) and not isinstance(recipient_ids, bool):
+            payload['recipient_ids'] = str(recipient_ids)
+        return Message(self._post('messages', payload))
 
     def send_message(self, subject, content, user_ids):
         """
